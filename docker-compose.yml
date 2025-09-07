@@ -1,0 +1,13 @@
+services:
+  explore:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: muzz-explore:local
+    container_name: explore-grpc
+    environment:
+      DB_DSN: /data/explore.sqlite
+    volumes:
+      - ./data:/data
+    ports:
+      - "50051:50051"
